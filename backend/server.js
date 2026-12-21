@@ -124,9 +124,9 @@ app.get('/screenshot', async (req, res) => {
 
   let browser;
   try {
-    const puppeteer = require('puppeteer');
+    const puppeteer = require('puppeteer-core');
     browser = await puppeteer.launch({
-      executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium-browser',
+      executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium',
       args: [
         '--no-sandbox',
         '--disable-setuid-sandbox',

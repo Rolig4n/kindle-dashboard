@@ -40,7 +40,7 @@ There is **no test suite, linter, typecheck, formatter, CI, or task runner** con
 ## Gotchas
 
 - The backend does **not** load `.env` itself (no `dotenv` dependency is used). In Docker, env comes from `docker-compose.yml` → `.env`. For local runs, set vars via shell or prefer Docker.
-- Puppeteer/Chromium: the container uses the system Chromium (`PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true`, `CHROMIUM_PATH=/usr/bin/chromium-browser`). Local screenshot runs need `CHROMIUM_PATH` or a system Chromium installed.
+- Puppeteer/Chromium: the container uses the system Chromium (`PUPPETEER_SKIP_DOWNLOAD=true`, `puppeteer-core`, `CHROMIUM_PATH=/usr/bin/chromium`). Local screenshot runs need `CHROMIUM_PATH` or a system Chromium installed.
 - Home climate: `/api/home-climate` returns `{ "available": false }` when `HOME_CLIMATE_URL` is empty.
 - Weather/API failures return HTTP 502 with an error message (e.g. `Falha ao obter clima externo`).
 - Business hours are duplicated in two places that must be kept in sync: the frontend constants (`BUSINESS_START/BUSINESS_END = 8/17` in `frontend/public/index.html`) and `dashboard.sh` (`BUSINESS_START=8`, `BUSINESS_END=22`).
