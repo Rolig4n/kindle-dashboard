@@ -411,9 +411,9 @@ curl -o teste.png "http://localhost:3000/screenshot?force=1"
 - O Chromium pode não estar instalado corretamente na imagem
 - Faça rebuild: `docker compose up -d --build`
 - Veja os logs: `docker compose logs -f kindle-dashboard`
-- Confirme que `CHROMIUM_PATH=/usr/bin/chromium-browser` está correto dentro do container:
+- Confirme que `CHROMIUM_PATH=/usr/bin/chromium` está correto dentro do container:
   ```bash
-  docker exec kindle-dashboard which chromium-browser
+  docker exec kindle-dashboard which chromium
   ```
 
 ### `eips: command not found` no Kindle
